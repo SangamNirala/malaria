@@ -1,0 +1,111 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "Emergent Chat",
+      "archetype": "Swiss Minimalist",
+      "vibe": "Clean, Functional, Typographic, High-Contrast",
+      "theme_mode": "light"
+    },
+    "typography": {
+      "fonts": {
+        "heading": "Outfit",
+        "body": "DM Sans",
+        "code": "JetBrains Mono"
+      },
+      "imports": [
+        "@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap');"
+      ],
+      "rules": {
+        "h1": "font-heading font-extrabold text-4xl tracking-tight text-zinc-900",
+        "h2": "font-heading font-semibold text-2xl tracking-tight text-zinc-900",
+        "body": "font-body text-base leading-relaxed text-zinc-700",
+        "caption": "font-body text-sm text-zinc-500",
+        "code": "font-code text-sm bg-zinc-100 p-1 rounded text-zinc-800"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": "#FFFFFF",
+        "foreground": "#18181B",
+        "primary": "#18181B",
+        "primary_foreground": "#FFFFFF",
+        "secondary": "#F4F4F5",
+        "secondary_foreground": "#18181B",
+        "muted": "#F4F4F5",
+        "muted_foreground": "#71717A",
+        "border": "#E4E4E7",
+        "input": "#E4E4E7",
+        "accent": "#2563EB"
+      },
+      "usage": {
+        "app_bg": "bg-white",
+        "user_bubble": "bg-zinc-100 text-zinc-900",
+        "ai_bubble": "bg-white text-zinc-900 border border-zinc-100 shadow-sm",
+        "input_area": "bg-white/80 backdrop-blur-xl border-t border-zinc-100"
+      }
+    },
+    "layout": {
+      "structure": "Single column, centered, max-width-3xl",
+      "spacing": {
+        "page_padding": "px-4 md:px-0",
+        "message_gap": "gap-6",
+        "section_gap": "gap-12"
+      },
+      "z_index": {
+        "header": "z-40",
+        "input_overlay": "z-50"
+      }
+    },
+    "components": {
+      "shadcn_mappings": {
+        "button": {
+          "variant": "default",
+          "style": "rounded-full px-6 font-medium transition-transform active:scale-95"
+        },
+        "input": {
+          "style": "border-zinc-200 focus:ring-zinc-900 focus:border-zinc-900 rounded-xl"
+        },
+        "avatar": {
+          "style": "h-8 w-8"
+        },
+        "scroll_area": {
+          "style": "h-full w-full pr-4"
+        }
+      },
+      "custom_components": [
+        {
+          "name": "ChatBubble",
+          "props": ["message", "isUser"],
+          "style": "Flex container. User: justify-end, Bubble: bg-zinc-100 rounded-2xl rounded-tr-sm px-5 py-3. AI: justify-start, Bubble: bg-white border border-zinc-100 shadow-sm rounded-2xl rounded-tl-sm px-5 py-3"
+        },
+        {
+          "name": "TypingIndicator",
+          "style": "Three dots animation in a small bubble"
+        }
+      ]
+    },
+    "motion": {
+      "transitions": "transition-all duration-200 ease-out",
+      "animations": {
+        "fade_in": "animate-in fade-in slide-in-from-bottom-2 duration-300",
+        "pulse": "animate-pulse"
+      }
+    },
+    "assets": {
+      "icons": "lucide-react",
+      "required_icons": ["Send", "Bot", "User", "Sparkles", "RefreshCw", "Menu"]
+    }
+  },
+  "instructions_to_main_agent": {
+    "step_1_setup": "Install 'lucide-react' and 'clsx' 'tailwind-merge'. Update tailwind.config.js to include the new fonts and colors.",
+    "step_2_styles": "Update index.css with the @import for fonts and base styles. Ensure 'html, body' has 'h-full' and 'bg-white'.",
+    "step_3_components": "Create the ChatBubble component. It must handle markdown rendering (if possible, or just plain text for MVP). Use 'react-markdown' if available, otherwise plain text.",
+    "step_4_layout": "Build the main layout: Header (sticky top), ChatContainer (flex-1, overflow-hidden), InputArea (fixed bottom).",
+    "step_5_logic": "Connect the 'Send' button to the API. While waiting for response, show the TypingIndicator. Handle the 'history' array state.",
+    "step_6_polish": "Add the 'Ask. Explore. Emerge.' empty state hero section when there are no messages."
+  },
+  "universal_guidelines": {
+    "do_not": ["Use gradients for text", "Use heavy drop shadows", "Use complex borders"],
+    "must_do": ["Use generous whitespace", "Ensure high contrast for text", "Add hover states to all interactive elements"]
+  }
+}
